@@ -108,6 +108,19 @@ test("z.stringFormat", () => {
   );
 });
 
+test("z.stringFormat with a global or sticky regex", () => {
+  const global = z.stringFormat("has-a", /a/g);
+  expect(global.safeParse("a").success).toBe(true);
+  expect(global.safeParse("a").success).toBe(true);
+  expect(global.safeParse("a").success).toBe(true);
+  expect(global.safeParse("b").success).toBe(false);
+  expect(global.safeParse("a").success).toBe(true);
+
+  const sticky = z.stringFormat("has-a", /a/y);
+  expect(sticky.safeParse("a").success).toBe(true);
+  expect(sticky.safeParse("a").success).toBe(true);
+});
+
 test("z.hex", () => {
   const hexSchema = z.hex();
 
